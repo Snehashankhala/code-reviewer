@@ -1,13 +1,13 @@
 🔍 AI Code Reviewer
-A full-stack AI-powered code review tool that analyzes code for bugs, inefficiencies, and best practices.
+##A full-stack AI-powered code review tool that analyzes code for bugs, inefficiencies, and best practices.
 🛠️ Tech Stack
 
-Backend: Java 17, Spring Boot
-Frontend: HTML, CSS, JavaScript
-Database: MySQL 8.0
-AI: Groq API (LLaMA3)
-ORM: Spring Data JPA
-Build: Maven
+##Backend: Java 17, Spring Boot
+##Frontend: HTML, CSS, JavaScript
+##Database: MySQL 8.0
+##AI: Groq API (LLaMA3)
+##ORM: Spring Data JPA
+##Build: Maven
 
 ✨ Features
 
