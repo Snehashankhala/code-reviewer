@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; padding: 2rem; }
+        h1 { text-align: center; margin-bottom: 2rem; color: #58a6ff; }
+        .container { max-width: 800px; margin: 0 auto; }
+        select, textarea {
+            width: 100%; padding: 10px; margin-bottom: 1rem;
+            background: #161b22; color: #e6edf3;
+            border: 1px solid #30363d; border-radius: 8px; font-size: 14px;
+        }
+        textarea { min-height: 200px; font-family: monospace; resize: vertical; }
+        button {
+            width: 100%; padding: 12px;
+            background: #238636; color: white;
+            border: none; border-radius: 8px;
+            font-size: 16px; cursor: pointer; margin-bottom: 1rem;
+        }
+        button:hover { background: #2ea043; }
+        button:disabled { background: #444; cursor: not-allowed; }
+        #result {
+            background: #161b22; border: 1px solid #30363d;
+            border-radius: 8px; padding: 1.5rem;
+            display: none; white-space: pre-wrap; line-height: 1.6;
+        }
+        .loading { text-align: center; color: #58a6ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 AI Code Reviewer</h1>
+
+        <select id="language">
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python">Python</option>
+            <option value="Java">Java</option>
+            <option value="TypeScript">TypeScript</option>
+            <option value="C++">C++</option>
+        </select>
+
+        <textarea id="code" placeholder="// Paste your code here..."></textarea>
+
+        <button id="btn" onclick="reviewCode()">🚀 Review My Code</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function reviewCode() {
+            const code = document.getElementById('code').value.trim();
+            const language = document.getElementById('language').value;
+            const btn = document.getElementById('btn');
+            const result = document.getElementById('result');
+
+            if (!code) {
+                alert('Please paste some code first!');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '⏳ Reviewing...';
+            result.style.display = 'block';
+            result.innerHTML = '<p class="loading">Analysing your code...</p>';
+
+            try {
+                const response = await fetch('/api/review', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code, language })
+                });
+
+                const data = await response.json();
+                result.textContent = data.feedback;
+
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+            }
+
+            btn.disabled = false;
+            btn.textContent = '🚀 Review My Code';
+        }
+    </script>
+</body>
+</html>
